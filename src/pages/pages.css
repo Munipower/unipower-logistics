@@ -1,0 +1,18 @@
+/* =============================================================================
+   Page-level composition helpers
+   ========================================================================== */
+
+.services-index__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-sm);
+  margin-top: var(--s-xxl);
+  padding-top: var(--s-lg);
+  border-top: var(--bw-hairline) solid var(--c-border);
+}
+
+.link-list a svg {
+  display: inline-block;
+  margin-right: var(--s-half);
+  vertical-align: -2px;
+}
