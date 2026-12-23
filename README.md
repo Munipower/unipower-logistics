@@ -29,7 +29,8 @@ Requires Node 20 or newer.
 | `src/components/` | Layout, sections, schematics, forms |
 | `src/data/` | Company facts, services, lanes, FAQs, navigation |
 | `src/seo/` | Per-route title, description, canonical, JSON-LD (`meta.js`, `Seo.jsx`, `site.js`) |
-| `public/` | Static files copied to `dist/`: images, fonts, `robots.txt`, `sitemap.xml`, `_redirects` |
+| `public/` | Static files copied to `dist/`: images, fonts, `robots.txt`, `sitemap.xml` |
+| `wrangler.jsonc` | Cloudflare Workers static-asset config (`dist`, SPA fallback) |
 
 ## Content rules
 

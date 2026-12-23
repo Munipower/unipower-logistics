@@ -31,7 +31,7 @@ npm run build
 | `fonts/*.woff2` | Archivo / Public Sans（自托管） |
 | `robots.txt` | 允许抓取，并声明 Sitemap |
 | `sitemap.xml` | 16 条 URL |
-| `_redirects` | SPA 路由重写（Cloudflare Pages / Netlify 识别） |
+| `wrangler.jsonc`（仓库根目录） | Workers 静态资源配置：`assets.directory = ./dist`，SPA 深链接回退 |
 
 ## 当前托管：Cloudflare Workers 静态资源
 
@@ -41,7 +41,7 @@ npm run build
 - `assets.not_found_handling`: `single-page-application`（SPA 深链接回退到 `index.html`）
 - `compatibility_date`: `2026-12-23`
 
-构建命令 `npm run build`，Cloudflare 端部署命令 `npx wrangler deploy`。`public/_redirects` 里的 `/* /index.html 200` 在 Workers 静态资源下同样生效。
+构建命令 `npm run build`，Cloudflare 端部署命令 `npx wrangler deploy`。深链接回退由 `not_found_handling` 负责：不再放 `_redirects`，Workers 静态资源会把它判成无限循环（`/* /index.html 200` 会把 `/index.html` 再重写回自身）。
 
 > 不要沿用 Pages 的旧指引：新版 Cloudflare 控制台把 Pages 收进了 Compute → Workers & Pages，首页的「Create application」走的是 Workers 流程。下面的方案 A / B 仅在改用 Pages 或 Netlify 时参考。
 
@@ -65,7 +65,7 @@ npm run build
 2. Build command `npm run build`，Publish directory `dist`。
 3. Domain settings 添加 `unipowerlogix.org`，按页面提示添加 DNS 记录（平台会给出当前应填的 A / CNAME 值）。
 4. 到 Namecheap DNS 删除原来的 `@` A 记录（`104.207.79.168`），加入 Netlify 给的记录；`www` 加 CNAME。
-5. `_redirects` 同样生效。
+5. Pages / Netlify 不会读 `wrangler.jsonc`，改走这两个平台时需要在 `public/` 放一个 `_redirects`（`/* /index.html 200`）。
 
 > 要保留现有的 www 跳转逻辑，记得在 Netlify 里把主域名设为 `unipowerlogix.org`。
 
