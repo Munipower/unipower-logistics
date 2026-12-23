@@ -33,7 +33,19 @@ npm run build
 | `sitemap.xml` | 16 条 URL |
 | `_redirects` | SPA 路由重写（Cloudflare Pages / Netlify 识别） |
 
-## 方案 A：Cloudflare Pages（推荐）
+## 当前托管：Cloudflare Workers 静态资源
+
+仓库已连接 Cloudflare Workers Builds（Worker 名 `unipower-logistics`）。根目录的 `wrangler.jsonc` 声明：
+
+- `assets.directory`: `./dist`
+- `assets.not_found_handling`: `single-page-application`（SPA 深链接回退到 `index.html`）
+- `compatibility_date`: `2026-12-23`
+
+构建命令 `npm run build`，Cloudflare 端部署命令 `npx wrangler deploy`。`public/_redirects` 里的 `/* /index.html 200` 在 Workers 静态资源下同样生效。
+
+> 不要沿用 Pages 的旧指引：新版 Cloudflare 控制台把 Pages 收进了 Compute → Workers & Pages，首页的「Create application」走的是 Workers 流程。下面的方案 A / B 仅在改用 Pages 或 Netlify 时参考。
+
+## 方案 A：Cloudflare Pages（备选）
 
 1. 代码已推送到 GitHub：`https://github.com/Munipower/unipower-logistics`（公开仓库，`main` 分支；`.gitignore` 已排除 `node_modules`、`dist`、`.accio`、`cdn-assets`）。
 2. Cloudflare Dashboard → 添加站点 `unipowerlogix.org`（免费的 DNS 托管），Cloudflare 会给两个 nameserver。
