@@ -35,7 +35,7 @@ npm run build
 
 ## 方案 A：Cloudflare Pages（推荐）
 
-1. 把本目录推到一个新的 GitHub 仓库（`.gitignore` 已排除 `node_modules`、`dist`、`.accio`、`cdn-assets`）。
+1. 代码已推送到 GitHub：`https://github.com/Munipower/unipower-logistics`（公开仓库，`main` 分支；`.gitignore` 已排除 `node_modules`、`dist`、`.accio`、`cdn-assets`）。
 2. Cloudflare Dashboard → 添加站点 `unipowerlogix.org`（免费的 DNS 托管），Cloudflare 会给两个 nameserver。
 3. 到 Namecheap → Domain List → Manage → Nameservers → 改成 Cloudflare 给的那两个，保存。等待生效（通常几分钟到几小时）。
 4. Cloudflare Dashboard → **Workers & Pages** → **Create** → **Pages** → **Connect to Git**，选仓库。
