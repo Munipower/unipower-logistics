@@ -1,5 +1,6 @@
 import { getService } from '../data/services';
 import { getLane } from '../data/lanes';
+import { getArticle } from '../data/articles';
 import { GENERAL_FAQS } from '../data/faqs';
 import { COMPANY } from '../data/company';
 import { SITE_URL, SITE_NAME, DEFAULT_TITLE, DEFAULT_DESCRIPTION, DEFAULT_OG_IMAGE, canonicalFor } from './site';
@@ -16,6 +17,11 @@ const PAGES = {
     title: 'Services — five freight modes and three specialist services | Uni Power Logistics',
     description:
       'Sea freight, China–Europe rail, air freight, FTL trucking, DHL/FedEx/UPS express, sensitive goods, oversize cargo and warehousing with Amazon delivery.',
+  },
+  '/articles': {
+    title: 'Insights — freight notes for importers | Uni Power Logistics',
+    description:
+      'Practical notes on moving cargo out of China: DDP and DDU, China–Europe rail transit, documentation and the questions that come up before a booking.',
   },
   '/lanes': {
     title: 'Trade lanes — shipping from China by destination and mode | Uni Power Logistics',
@@ -130,6 +136,38 @@ export function getRouteMeta(pathname = '/') {
           { name: 'Home', url: `${SITE_URL}/` },
           { name: 'Services', url: `${SITE_URL}/services` },
           { name: service.name, url },
+        ]),
+      ],
+    };
+  }
+
+  if (clean.startsWith('/articles/')) {
+    const article = getArticle(clean.slice('/articles/'.length));
+    if (!article) return notFound();
+    const url = canonicalFor(clean);
+    return {
+      title: `${article.title} | Uni Power Logistics`,
+      description: article.description,
+      canonical: url,
+      image: DEFAULT_OG_IMAGE,
+      noindex: false,
+      jsonLd: [
+        {
+          '@context': 'https://schema.org',
+          '@type': 'BlogPosting',
+          headline: article.title,
+          description: article.description,
+          datePublished: article.date,
+          dateModified: article.updated || article.date,
+          author: { '@id': ORG_ID },
+          publisher: { '@id': ORG_ID },
+          mainEntityOfPage: url,
+          url,
+        },
+        breadcrumb([
+          { name: 'Home', url: `${SITE_URL}/` },
+          { name: 'Insights', url: `${SITE_URL}/articles` },
+          { name: article.title, url },
         ]),
       ],
     };

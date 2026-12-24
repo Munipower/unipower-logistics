@@ -8,6 +8,8 @@ import ServicesPage from './pages/ServicesPage';
 import ServiceDetailPage from './pages/ServiceDetailPage';
 import LanesPage from './pages/LanesPage';
 import LaneDetailPage from './pages/LaneDetailPage';
+import ArticlesPage from './pages/ArticlesPage';
+import ArticlePage from './pages/ArticlePage';
 import NetworkPage from './pages/NetworkPage';
 import PlatformPage from './pages/PlatformPage';
 import AboutPage from './pages/AboutPage';
@@ -49,6 +51,8 @@ export function AppLayout() {
           <Route path="/services/:slug" element={<ServiceDetailPage />} />
           <Route path="/lanes" element={<LanesPage />} />
           <Route path="/lanes/:slug" element={<LaneDetailPage />} />
+          <Route path="/articles" element={<ArticlesPage />} />
+          <Route path="/articles/:slug" element={<ArticlePage />} />
           <Route path="/network" element={<NetworkPage />} />
           <Route path="/platform" element={<PlatformPage />} />
           <Route path="/about" element={<AboutPage />} />

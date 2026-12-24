@@ -31,8 +31,33 @@ Requires Node 20 or newer.
 | `src/components/` | Layout, sections, schematics, forms |
 | `src/data/` | Company facts, services, trade lanes (`lanes.js`), FAQs, navigation |
 | `src/seo/` | Per-route title, description, canonical, JSON-LD (`meta.js`, `Seo.jsx`, `site.js`) |
-| `public/` | Static files copied to `dist/`: images, fonts, `robots.txt`, `sitemap.xml` |
+| `public/` | Static files copied to `dist/`: images, fonts, `robots.txt` |
+| `content/articles/` | Insights articles as Markdown files; each file becomes `/articles/<file-name>` |
 | `wrangler.jsonc` | Cloudflare Workers static-asset config (`dist`, SPA fallback) |
+
+## Publishing an article
+
+Create a Markdown file in `content/articles/` — the file name becomes the URL
+slug (`my-new-note.md` → `/articles/my-new-note`) and must be lowercase
+letters, digits and hyphens. Start the file with this header, then write normal
+Markdown:
+
+```markdown
+---
+title: "How to read a DDP quotation"
+description: "One or two sentences used for the index card, search results and social previews."
+date: 2027-01-15
+tag: Import basics
+---
+
+Opening paragraph …
+
+## A section heading
+```
+
+Commit and push to `main` (or add the file through the GitHub web editor); the
+Cloudflare build prerenders the page, adds it to `sitemap.xml` and publishes it
+within a few minutes. No route or sitemap edits are needed.
 
 ## Content rules
 

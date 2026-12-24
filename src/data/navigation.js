@@ -36,6 +36,7 @@ export const FOOTER_LINKS = {
     { label: 'About us', to: '/about' },
     { label: 'Network & coverage', to: '/network' },
     { label: 'E-POWER platform', to: '/platform' },
+    { label: 'Insights', to: '/articles' },
     { label: 'FAQ', to: '/faq' },
     { label: 'Contact', to: '/contact' },
     { label: 'Request a quote', to: '/quote' },
