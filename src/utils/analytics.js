@@ -6,7 +6,7 @@
  * While it is empty nothing is loaded, no cookie is set and no request leaves
  * the browser — the site stays fully functional without analytics.
  */
-const FALLBACK_GA4_ID = '';
+const FALLBACK_GA4_ID = 'G-BT90MZ57J9';
 
 export const GA4_MEASUREMENT_ID = (import.meta.env.VITE_GA4_ID || FALLBACK_GA4_ID || '').trim();
 
