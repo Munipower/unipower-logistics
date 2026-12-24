@@ -9,3 +9,4 @@ dist
 cdn-assets
 .ssr-check
 *.log
+.ssr

@@ -4,6 +4,7 @@ import { Check, Copy, Mail, MessageCircle } from 'lucide-react';
 import FormField from './FormField';
 import { CONTACT } from '../../data/company';
 import { EMAIL_PATTERN, buildLeadBody, buildMailtoUrl, buildWhatsAppUrl, copyToClipboard } from '../../utils/lead';
+import { trackEvent } from '../../utils/analytics';
 import '../sections/sections.css';
 
 const EMPTY = { name: '', email: '', message: '' };
@@ -64,6 +65,8 @@ export default function MessageForm() {
       summaryRef.current?.focus();
       return;
     }
+    trackEvent('generate_lead', { form: 'contact', channel });
+
     if (channel === 'email') {
       window.location.href = buildMailtoUrl('Website enquiry — Uni Power Logistics', summary());
     } else {

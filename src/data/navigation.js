@@ -46,3 +46,18 @@ export const FOOTER_LINKS = {
   ],
   specialist: SPECIALIST_SERVICES.map((service) => ({ label: service.name, to: `/services/${service.slug}` })),
 };
+
+import { LANES } from './lanes.js';
+
+const FEATURED_LANE_SLUGS = [
+  'sea-freight-china-to-usa',
+  'ddp-shipping-china-to-usa',
+  'rail-freight-china-to-europe',
+  'air-freight-china-to-usa',
+  'amazon-fba-shipping-from-china',
+];
+
+/** A short lane list for the footer; the full index lives at /lanes. */
+export const LANE_LINKS = FEATURED_LANE_SLUGS.map((slug) => LANES.find((lane) => lane.slug === slug))
+  .filter(Boolean)
+  .map((lane) => ({ label: lane.title, to: `/lanes/${lane.slug}` }));

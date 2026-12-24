@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import { Mail, MapPin, MessageCircle, Phone, Printer } from 'lucide-react';
 import { COMPANY, CONTACT, ORIGIN_HUBS, OFFICES } from '../../data/company';
-import { FOOTER_LINKS } from '../../data/navigation';
+import { FOOTER_LINKS, LANE_LINKS } from '../../data/navigation';
 import './layout.css';
 
 export default function Footer() {
@@ -86,6 +86,19 @@ export default function Footer() {
               In China
             </span>
             <p>{ORIGIN_HUBS.join(' · ')}</p>
+            <span className="site-footer__heading" style={{ marginTop: 'var(--s-lg)' }}>
+              Trade lanes
+            </span>
+            <ul className="site-footer__list">
+              {LANE_LINKS.map((link) => (
+                <li key={link.to}>
+                  <Link to={link.to}>{link.label}</Link>
+                </li>
+              ))}
+              <li>
+                <Link to="/lanes">All trade lanes</Link>
+              </li>
+            </ul>
           </div>
         </div>
 

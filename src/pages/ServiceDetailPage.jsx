@@ -10,6 +10,7 @@ import Accordion from '../components/common/Accordion';
 import SectionHead from '../components/common/SectionHead';
 import { CONTACT } from '../data/company';
 import { getService } from '../data/services';
+import { lanesForService } from '../data/lanes';
 import NotFoundPage from './NotFoundPage';
 import './pages.css';
 
@@ -97,6 +98,39 @@ export default function ServiceDetailPage() {
           </div>
         </div>
       </section>
+
+      {lanesForService(service.slug).length ? (
+        <section className="band" data-component="service-lanes">
+          <div className="container">
+            <SectionHead
+              eyebrow="Trade lanes"
+              title={`${service.name} by destination`}
+              lede="The destinations this service is most often quoted for, with the ports, hubs and terms that apply to each."
+            />
+            <div className="grid-3" style={{ marginTop: 'var(--s-xl)' }}>
+              {lanesForService(service.slug).map((lane) => (
+                <article className="card-service" key={lane.slug}>
+                  <h3 className="t-heading-sm card-service__title">{lane.title}</h3>
+                  <p className="card-service__body">{lane.lede}</p>
+                  <div className="card-service__foot">
+                    <span className="chip-status">{lane.region}</span>
+                    <Link className="link-more" to={`/lanes/${lane.slug}`}>
+                      Lane detail
+                      <ArrowRight size={16} aria-hidden="true" />
+                    </Link>
+                  </div>
+                </article>
+              ))}
+            </div>
+            <div style={{ marginTop: 'var(--s-xl)' }}>
+              <Link className="link-more" to="/lanes">
+                All trade lanes
+                <ArrowRight size={16} aria-hidden="true" />
+              </Link>
+            </div>
+          </div>
+        </section>
+      ) : null}
 
       <CtaBand
         title={`Ready to price a ${service.name.toLowerCase()} shipment?`}

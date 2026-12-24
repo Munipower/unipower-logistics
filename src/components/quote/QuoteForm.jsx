@@ -5,6 +5,7 @@ import FormField from './FormField';
 import { CONTACT } from '../../data/company';
 import { DESTINATIONS_NOT_SHOWN } from '../../data/network';
 import { EMAIL_PATTERN, buildLeadBody, buildMailtoUrl, buildWhatsAppUrl, copyToClipboard } from '../../utils/lead';
+import { trackEvent } from '../../utils/analytics';
 import '../sections/sections.css';
 
 const CARGO_TYPES = [
@@ -152,6 +153,14 @@ export default function QuoteForm() {
       summaryRef.current?.focus();
       return;
     }
+
+    trackEvent('generate_lead', {
+      form: 'quote',
+      channel,
+      service_mode: values.serviceMode,
+      destination_country: values.destinationCountry,
+      delivery_terms: values.deliveryTerms,
+    });
 
     if (channel === 'email') {
       window.location.href = buildMailtoUrl('Freight quote request — Uni Power Logistics', summary());

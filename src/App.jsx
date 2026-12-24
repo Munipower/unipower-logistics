@@ -6,6 +6,8 @@ import ContactActions from './components/layout/ContactActions';
 import HomePage from './pages/HomePage';
 import ServicesPage from './pages/ServicesPage';
 import ServiceDetailPage from './pages/ServiceDetailPage';
+import LanesPage from './pages/LanesPage';
+import LaneDetailPage from './pages/LaneDetailPage';
 import NetworkPage from './pages/NetworkPage';
 import PlatformPage from './pages/PlatformPage';
 import AboutPage from './pages/AboutPage';
@@ -14,22 +16,25 @@ import ContactPage from './pages/ContactPage';
 import FaqPage from './pages/FaqPage';
 import NotFoundPage from './pages/NotFoundPage';
 import Seo from './seo/Seo';
+import { getRouteMeta } from './seo/meta';
+import { trackPageView } from './utils/analytics';
 
-/** Resets scroll on navigation; head tags are owned by the Seo component. */
+/** Resets scroll on navigation and reports the new route to analytics. */
 function RouteEffects() {
   const { pathname, hash } = useLocation();
 
   useEffect(() => {
     if (!hash) window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
+    trackPageView(pathname, getRouteMeta(pathname).title);
   }, [pathname, hash]);
 
   return null;
 }
 
-export default function App() {
+/** Everything inside the router — shared by the browser entry and the prerenderer. */
+export function AppLayout() {
   return (
-    <Router>
-      <RouteEffects />
+    <>
       <Seo />
       <a className="skip-link" href="#main">
         Skip to content
@@ -40,6 +45,8 @@ export default function App() {
           <Route path="/" element={<HomePage />} />
           <Route path="/services" element={<ServicesPage />} />
           <Route path="/services/:slug" element={<ServiceDetailPage />} />
+          <Route path="/lanes" element={<LanesPage />} />
+          <Route path="/lanes/:slug" element={<LaneDetailPage />} />
           <Route path="/network" element={<NetworkPage />} />
           <Route path="/platform" element={<PlatformPage />} />
           <Route path="/about" element={<AboutPage />} />
@@ -51,6 +58,15 @@ export default function App() {
       </main>
       <Footer />
       <ContactActionsWithRoute />
+    </>
+  );
+}
+
+export default function App() {
+  return (
+    <Router>
+      <RouteEffects />
+      <AppLayout />
     </Router>
   );
 }
@@ -58,6 +74,7 @@ export default function App() {
 /** The wide-viewport action rail appears only on routes dense with data. */
 function ContactActionsWithRoute() {
   const { pathname } = useLocation();
-  const showRail = pathname === '/network' || pathname.startsWith('/services/');
+  const showRail =
+    pathname === '/network' || pathname.startsWith('/services/') || pathname.startsWith('/lanes/');
   return <ContactActions showRail={showRail} />;
 }

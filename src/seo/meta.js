@@ -1,4 +1,5 @@
 import { getService } from '../data/services';
+import { getLane } from '../data/lanes';
 import { GENERAL_FAQS } from '../data/faqs';
 import { COMPANY } from '../data/company';
 import { SITE_URL, SITE_NAME, DEFAULT_TITLE, DEFAULT_DESCRIPTION, DEFAULT_OG_IMAGE, canonicalFor } from './site';
@@ -15,6 +16,11 @@ const PAGES = {
     title: 'Services — five freight modes and three specialist services | Uni Power Logistics',
     description:
       'Sea freight, China–Europe rail, air freight, FTL trucking, DHL/FedEx/UPS express, sensitive goods, oversize cargo and warehousing with Amazon delivery.',
+  },
+  '/lanes': {
+    title: 'Trade lanes — shipping from China by destination and mode | Uni Power Logistics',
+    description:
+      'Sea, rail, air, express and trucking lanes from China to the USA, Europe, Australia and the Middle East: ports, transit windows, terms and what each lane includes.',
   },
   '/network': {
     title: 'Network and coverage — destinations, corridors and origin hubs | Uni Power Logistics',
@@ -119,6 +125,44 @@ export function getRouteMeta(pathname = '/') {
           { name: 'Home', url: `${SITE_URL}/` },
           { name: 'Services', url: `${SITE_URL}/services` },
           { name: service.name, url },
+        ]),
+      ],
+    };
+  }
+
+  if (clean.startsWith('/lanes/')) {
+    const lane = getLane(clean.slice('/lanes/'.length));
+    if (!lane) return notFound();
+    const url = canonicalFor(clean);
+    return {
+      title: lane.metaTitle,
+      description: lane.metaDescription,
+      canonical: url,
+      image: DEFAULT_OG_IMAGE,
+      noindex: false,
+      jsonLd: [
+        {
+          '@context': 'https://schema.org',
+          '@type': 'Service',
+          name: lane.title,
+          description: lane.metaDescription,
+          url,
+          provider: { '@id': ORG_ID },
+          areaServed: lane.region,
+        },
+        {
+          '@context': 'https://schema.org',
+          '@type': 'FAQPage',
+          mainEntity: lane.faqs.map((item) => ({
+            '@type': 'Question',
+            name: item.q,
+            acceptedAnswer: { '@type': 'Answer', text: item.a },
+          })),
+        },
+        breadcrumb([
+          { name: 'Home', url: `${SITE_URL}/` },
+          { name: 'Trade lanes', url: `${SITE_URL}/lanes` },
+          { name: lane.title, url },
         ]),
       ],
     };

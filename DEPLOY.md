@@ -43,6 +43,13 @@ npm run build
 
 构建命令 `npm run build`，Cloudflare 端部署命令 `npx wrangler deploy`。深链接回退由 `not_found_handling` 负责：不再放 `_redirects`，Workers 静态资源会把它判成无限循环（`/* /index.html 200` 会把 `/index.html` 再重写回自身）。
 
+`npm run build` 现在是两步：`vite build` 产出客户端包，`node scripts/prerender.mjs` 再把 28 条路由逐条渲染成静态 HTML（`dist/<path>.html`，根路径写 `dist/index.html`），同时生成 `dist/sitemap.xml`。`wrangler.jsonc` 的 `html_handling` 默认 `auto-trailing-slash`，`/lanes/xxx` 会直接命中 `dist/lanes/xxx.html` 并返回 200，不带尾斜杠。新增页面时把它写进 `src/seo/routes.js` 的 `ALL_PATHS` 即可。
+
+### 统计与转化（GA4）
+
+- 在 Cloudflare 该 Worker 的 Settings → Variables and Secrets 里加 `VITE_GA4_ID` = `G-XXXXXXXXXX`（或直接改 `src/utils/analytics.js` 里的 `FALLBACK_GA4_ID`），重新部署即生效；留空时不加载任何统计脚本。
+- 自动事件：`page_view`（每次路由切换）、`generate_lead`（报价表单 / 联系表单通过校验并提交）、`contact_whatsapp_click`、`contact_phone_click`、`contact_email_click`、`portal_click`（邮箱、电话、WhatsApp、注册门户链接，由 `src/utils/analytics.js` 统一监听）。
+
 > 不要沿用 Pages 的旧指引：新版 Cloudflare 控制台把 Pages 收进了 Compute → Workers & Pages，首页的「Create application」走的是 Workers 流程。下面的方案 A / B 仅在改用 Pages 或 Netlify 时参考。
 
 ## 方案 A：Cloudflare Pages（备选）

@@ -25,9 +25,11 @@ Requires Node 20 or newer.
 |---|---|
 | `index.html` | Shell document, static Organization / WebSite JSON-LD, Open Graph tags |
 | `src/App.jsx` | Routes and layout frame |
-| `src/pages/` | One component per route |
+| `src/pages/` | One component per route (services, trade lanes, quote, contact …) |
+| `scripts/prerender.mjs` | Post-build step: renders every route to static HTML and writes the sitemap |
+| `src/utils/analytics.js` | GA4 loader, page views and lead/contact events (inactive while the ID is empty) |
 | `src/components/` | Layout, sections, schematics, forms |
-| `src/data/` | Company facts, services, lanes, FAQs, navigation |
+| `src/data/` | Company facts, services, trade lanes (`lanes.js`), FAQs, navigation |
 | `src/seo/` | Per-route title, description, canonical, JSON-LD (`meta.js`, `Seo.jsx`, `site.js`) |
 | `public/` | Static files copied to `dist/`: images, fonts, `robots.txt`, `sitemap.xml` |
 | `wrangler.jsonc` | Cloudflare Workers static-asset config (`dist`, SPA fallback) |
