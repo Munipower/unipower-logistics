@@ -52,6 +52,11 @@ const PAGES = {
     description:
       'Answers on quoting, DDP and DDU, Amazon FBA delivery, lithium batteries, customer registration and documentation.',
   },
+  '/privacy': {
+    title: 'Privacy and cookies | Uni Power Logistics',
+    description:
+      'What unipowerlogix.org collects, how Google Analytics cookies are controlled by Consent Mode, and how visitors in Europe can change their choice.',
+  },
 };
 
 function notFound() {

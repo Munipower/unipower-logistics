@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { Mail, MapPin, MessageCircle, Phone, Printer } from 'lucide-react';
 import { COMPANY, CONTACT, ORIGIN_HUBS, OFFICES } from '../../data/company';
 import { FOOTER_LINKS, LANE_LINKS } from '../../data/navigation';
+import { openConsentBanner } from '../../utils/analytics';
 import './layout.css';
 
 export default function Footer() {
@@ -118,7 +119,13 @@ export default function Footer() {
             ·{' '}
             <a href={CONTACT.website} target="_blank" rel="noreferrer">
               unipowerlogix.com
-            </a>
+            </a>{' '}
+            ·{' '}
+            <Link to="/privacy">Privacy and cookies</Link>{' '}
+            ·{' '}
+            <button type="button" className="site-footer__linkbtn" onClick={openConsentBanner}>
+              Cookie settings
+            </button>
           </p>
           <p>
             © {year} {COMPANY.legalName} · {COMPANY.icp}

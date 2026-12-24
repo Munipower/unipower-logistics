@@ -15,6 +15,8 @@ import QuotePage from './pages/QuotePage';
 import ContactPage from './pages/ContactPage';
 import FaqPage from './pages/FaqPage';
 import NotFoundPage from './pages/NotFoundPage';
+import PrivacyPage from './pages/PrivacyPage';
+import CookieConsent from './components/layout/CookieConsent';
 import Seo from './seo/Seo';
 import { getRouteMeta } from './seo/meta';
 import { trackPageView } from './utils/analytics';
@@ -53,11 +55,13 @@ export function AppLayout() {
           <Route path="/quote" element={<QuotePage />} />
           <Route path="/contact" element={<ContactPage />} />
           <Route path="/faq" element={<FaqPage />} />
+          <Route path="/privacy" element={<PrivacyPage />} />
           <Route path="*" element={<NotFoundPage />} />
         </Routes>
       </main>
       <Footer />
       <ContactActionsWithRoute />
+      <CookieConsent />
     </>
   );
 }

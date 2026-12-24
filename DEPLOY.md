@@ -33,6 +33,10 @@ npm run build
 | `sitemap.xml` | 16 条 URL |
 | `wrangler.jsonc`（仓库根目录） | Workers 静态资源配置：`assets.directory = ./dist`，SPA 深链接回退 |
 
+## Cookie 同意与 Consent Mode v2
+
+`src/utils/analytics.js` 在加载 GA4 之前先写入 Google Consent Mode v2 默认值：全球默认 `granted`，EEA 30 国 + 英国 + 瑞士（`EEA_REGIONS`）默认 `denied`，因此这些地区的访客在点击「Accept analytics」之前不会写入 `_ga` Cookie。同意条 `CookieConsent.jsx` 只在浏览器挂载后出现（预渲染 HTML 不含它），选择保存在 `localStorage['upl-cookie-consent']`，页脚「Cookie settings」可随时重新打开，隐私说明在 `/privacy`。新增或调整同意范畴时同时改 `analytics.js` 的 `GRANTED` / `DENIED` 常量。
+
 ## 当前托管：Cloudflare Workers 静态资源
 
 仓库已连接 Cloudflare Workers Builds（Worker 名 `unipower-logistics`）。根目录的 `wrangler.jsonc` 声明：

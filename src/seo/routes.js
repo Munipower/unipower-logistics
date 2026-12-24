@@ -2,7 +2,7 @@ import { SERVICES } from '../data/services';
 import { LANES } from '../data/lanes';
 
 /** Every indexable path. Feeds the prerenderer and the generated sitemap. */
-export const STATIC_PATHS = ['/', '/services', '/lanes', '/network', '/platform', '/about', '/quote', '/contact', '/faq'];
+export const STATIC_PATHS = ['/', '/services', '/lanes', '/network', '/platform', '/about', '/quote', '/contact', '/faq', '/privacy'];
 
 export const ALL_PATHS = [
   '/',
@@ -16,4 +16,5 @@ export const ALL_PATHS = [
   '/quote',
   '/contact',
   '/faq',
+  '/privacy',
 ];
